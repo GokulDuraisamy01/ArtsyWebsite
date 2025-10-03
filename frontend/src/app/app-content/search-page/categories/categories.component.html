@@ -1,0 +1,45 @@
+<div class="modal" tabindex="-1" (click)="hideModal()" (keydown.enter)="hideModal()" [style.display]="showModal() ? 'block' : 'none'">
+    <div class="modal-dialog custom-size-modal" tabindex="-1" (click)="$event.stopPropagation()" (keydown.enter)="$event.stopPropagation()">
+        <div class="modal-content">
+            @if (selectedArtworkData()) {
+            <div class="modal-header">
+                <img class="artwork-img me-2" src="{{selectedArtworkData()?.img_src}}" alt="Artwork Image">
+                <p class="modal-title">{{selectedArtworkData()?.title}} <br /> {{selectedArtworkData()?.date}}</p>
+                <button type="button" (click)="hideModal()" (keydown.enter)="hideModal()" tabindex="-1" class="btn-close" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3 categories-container">
+                    @if (isLoading()) {
+                        <div class="d-flex justify-content-center align-items-center w-100">
+                            <span class="spinner-border spinner-border"></span>
+                        </div>
+                    }
+                    @else if (categories() && categories()!.data.length > 0) {
+                        @for (category of categories()?.data; track category.id) {
+                            <div class="col">
+                                <div class="card category-card text-center d-flex flex-column">
+                                    <img src="{{category.img_src}}" class="card-img-top" alt="Category Image">
+                                    <div class="card-body d-flex align-items-center justify-content-center">
+                                        <p class="card-text mb-0">{{ category.name }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    } @else {
+                        <div class="alert-container w-100">
+                            <div class="alert alert-danger" role="alert">
+                                No categories.
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+
+@if (showModal()) {
+    <div class="modal-backdrop fade show"></div>
+}

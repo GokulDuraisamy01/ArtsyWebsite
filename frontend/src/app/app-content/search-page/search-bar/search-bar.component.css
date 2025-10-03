@@ -1,0 +1,35 @@
+.search-btn {
+  background-color: #014385;
+  color: white;
+  border-radius: 0;
+  margin-left: -6px;
+  border: none;
+  outline: none;
+}
+
+.search-bar {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.clear-btn {
+  background-color: #616972;
+  color: white;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border: none;
+  outline: none;
+}
+
+@media (max-width: 768px) { 
+  .search-form {
+    width: 100%;
+    padding: 0 15px;
+  }
+}
+
+@media (min-width: 768px) { 
+  .search-form {
+    width: 75%;
+  }
+}

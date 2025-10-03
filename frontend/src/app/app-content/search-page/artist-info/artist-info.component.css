@@ -1,0 +1,99 @@
+.artist-detail {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.artist-nationality {
+  font-size: 13px;
+}
+
+.artist-biography {
+  font-size: 16px;
+  text-align: justify;
+  white-space: pre-line;
+}
+
+.list-group-item:hover  {
+  color: white;
+  background-color: #014385;
+}
+
+.list-group-item {
+  cursor: pointer;
+  background-color: #f7f7f7;
+}
+
+.btn-custom {
+    border: none;
+}
+
+.btn-custom.active {
+    background-color: #014385;
+    color: white;
+}
+
+.favorite-icon {
+  width: 30px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+}
+
+.fa-regular {
+  color: black;
+}
+
+.fa-solid {
+  color: gold;
+}
+
+.favorite-icon i {
+  font-size: 20px;
+}
+
+@media (max-width: 768px) { 
+  .artist-buttons {
+    width: 100%;
+    padding: 0 15px;
+  }
+
+  .artist-info-box {
+    width: 100%;
+    padding: 0 15px;
+  }
+
+  .artwork-box {
+    width: 100%;
+    padding: 0 15px;
+  }
+
+  .alert-container {
+    width: 100%;
+    padding: 0 15px;
+  }
+
+  .alert {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+@media (min-width: 768px) { 
+  .artist-buttons {
+    width: 75%;
+  }
+
+  .artist-info-box {
+    width: 75%;
+  }
+
+  .artwork-box {
+    width: 75%;
+  }
+
+  .alert {
+    width: 75%;
+  }
+}

@@ -1,0 +1,36 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" routerLink="/search" routerLinkActive="active">Artist Search</a>
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="flex-lg-row ms-lg-auto d-flex flex-column">
+                <button class="btn btn-custom py-1 text-start w-100 w-lg-auto" routerLink="/search" routerLinkActive="active"
+                    type="button">Search</button>
+                @if (isAuthenticated()) {
+                <button class="btn btn-custom py-1 text-start w-100 w-lg-auto" routerLink="/favorites" routerLinkActive="active"
+                    type="button">Favorites</button>
+                <div class="btn-group">
+                    <button class="btn btn-custom py-1 dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+                        type="button"><img class="gravatar rounded-circle" [src]="user().userImg" alt="Profile Picture" /> {{user().fullName}}</button>
+                    <ul class="dropdown-menu dropdown-menu-start dropdown-menu-lg-end">
+                        <button type="button" class="dropdown-item del-acc" (click)="deleteUser()">Delete Account</button>
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+                        <button type="button" class="dropdown-item log-out" (click)="logout()">Log out</button>
+                    </ul>
+                </div>
+                } @else {
+                <button class="btn btn-custom py-1 text-start w-100 w-lg-auto" routerLink="/login" routerLinkActive="active" type="button">Log
+                    in</button>
+                <button class="btn btn-custom py-1 text-start w-100 w-lg-auto" routerLink="/register" routerLinkActive="active"
+                    type="button">Register</button>
+                }
+            </div>
+        </div>
+
+    </div>
+</nav>

@@ -1,0 +1,8 @@
+runtime: nodejs20
+
+env_variables:
+  ARTSY_CLIENT_ID: "9637e513476dfc5a15d3"
+  ARTSY_CLIENT_SECRET: "060ae722f3a608b9336d42eb4b74f38d"
+  MONGODB_CONNECTION_URI: "mongodb+srv://gokul:v1iMphfIeMSuk42X@cluster0.xfkaq.mongodb.net/Artsy?retryWrites=true&w=majority&appName=Cluster0"
+  JWT_SECRET: "das',.];[/99)cat(*2n53kkmeowlbgds:):(<?>,}{}se]neko421iuhf23"
+  NODE_ENV: "production"

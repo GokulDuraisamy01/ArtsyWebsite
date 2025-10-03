@@ -1,0 +1,23 @@
+.btn-custom {
+  color: #193756;
+  border: none;
+  background-color: transparent;
+}
+
+.btn-custom.active {
+  background-color: #004385;
+  color: white;
+}
+
+.del-acc {
+  color: red;
+}
+
+.log-out {
+  color: blue;
+}
+
+.gravatar {
+  width: 32;
+  height: 32;
+}

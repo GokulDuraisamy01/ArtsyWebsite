@@ -1,0 +1,60 @@
+@if (selectedArtistId()) {
+<div class="artist-buttons-container d-flex flex-row justify-content-center align-items-center mt-2">
+    <div class="d-flex artist-buttons">
+        <button class="btn btn-custom w-50 py-1" class="{{ activeTab() === 'info' ? 'active' : '' }}"
+            (click)="switchTab('info')">Artist Info</button>
+        <button class="btn btn-custom w-50 py-1" class="{{ activeTab() === 'artwork' ? 'active' : '' }}"
+            (click)="switchTab('artwork')">Artworks</button>
+    </div>
+</div>
+
+@if (activeTab() === 'info') {
+@if (artistData()) {
+<div class="artist-info-container d-flex flex-column align-items-center mt-4">
+    <div class="artist-info-box d-flex flex-column align-items-center">
+        <div class="d-flex flex-row">
+            <p class="artist-detail">{{artistData()?.name}}</p>
+            @if (isAuthenticated()) {
+                <button type="button" class="favorite-icon" (click)="toggleFav()">
+                    @if (isFavorite()) {
+                        <i class="fa-solid fa-star"></i>
+                    } @else {
+                        <i class="fa-regular fa-star"></i> 
+                    }
+                </button>
+            }
+        </div>
+        <p class="artist-nationality">{{artistData()?.nationality}}, {{artistData()?.birthday}} &#8211;
+            {{artistData()?.deathday}}</p>
+        <p class="artist-biography">{{artistData()?.biography}}</p>
+    </div>
+</div>
+}
+} @else {
+@if (artworkData() && artworkData()!.count > 0) {
+<div class="artwork-container d-flex justify-content-center align-items-center mt-4">
+    <div class="artwork-box row">
+        @for (artwork of artworkData()?.data; track artwork.id) {
+        <div class="col-md-3 col-sm-6">
+            <div class="card artwork-card text-center w-100 h-auto d-flex flex-column mb-3">
+                <img src="{{artwork.img_src}}" class="card-img-top" alt="Artwork Image">
+                <div class="card-body">
+                    <p class="card-text">{{ artwork.title }}, {{artwork.date}}</p>
+                </div>
+                <ul class="list-group list-group-flush mt-auto">
+                    <li class="list-group-item" (click)="openCategoriesModal(artwork)" (keydown.enter)="openCategoriesModal(artwork)" tabindex="1">View categories</li>
+                </ul>
+            </div>
+        </div>
+        }
+    </div>
+</div>
+} @else if (!isLoading()) {
+<div class="alert-container d-flex justify-content-center mt-4">
+    <div class="alert alert-danger" role="alert">
+        No artworks.
+    </div>
+</div>
+}
+}
+}

@@ -1,0 +1,67 @@
+.card-body {
+    background-color: #112432;
+    color: white;
+}
+
+.artist-card.active .card-body {
+    background-color: #014385;
+}
+
+.artist-card:hover .card-body {
+    background-color: #014385;
+}
+
+.scroll-container {
+    overflow-x: scroll;
+}
+
+.artist-card {
+    width: 12rem;
+    flex-shrink: 0;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.favorite-icon {
+    background-color: #014385;
+    width: 30px;
+    border-radius: 50%;
+    border-color: transparent;
+} 
+
+.fa-regular {
+    color: white;
+}
+
+.fa-solid {
+    color: gold;
+}
+
+@media (max-width: 768px) { 
+    .scroll-container {
+      width: 100%;
+      padding: 0 15px;
+    }
+
+    .alert-container {
+        width: 100%;
+        padding: 0 15px;
+    }
+    
+    .alert {
+        width: 100%;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+    }
+  }
+  
+  @media (min-width: 768px) { 
+    .scroll-container {
+      width: 75%;
+    }
+    .alert {
+        width: 75%;
+    }
+}

@@ -1,0 +1,36 @@
+    @if (activeTab() === 'info' && isAuthenticated()) {
+    @if (similarArtists().length > 0) {
+
+    <div class="similar-artist-box d-flex flex-column align-items-center justify-content-center">
+        <div class="heading-container">
+            <p class="similar-artists-heading">Similar Artists</p>
+        </div>
+        <div class="similar-artist-container mx-5 my-3">
+            <div class="row g-1">
+                @for (artist of similarArtists(); track artist.artist_id) {
+                <div class="col px-1">
+                    <div class="card similar-artist-card d-flex flex-column"
+                        [class.active]="artist.artist_id === selectedArtistId()"
+                        (click)="onArtistClick(artist.artist_id)" (keydown.enter)="onArtistClick(artist.artist_id)" tabindex="0" role="button"
+                        >
+                        <button type="button" class="favorite-icon position-absolute top-0 end-0 m-2"
+                            (click)="toggleFav($event, artist.artist_id)">
+                            @if (isFavorite()(artist.artist_id)) {
+                            <i class="fa-solid fa-star"></i>
+                            } @else {
+                            <i class="fa-regular fa-star"></i>
+                            }
+                        </button>
+                        <img src="{{artist.img_src}}" class="card-img-top" alt="Artist Image">
+                        <div class="card-body mt-auto">
+                            <p class="card-text">{{ artist.title }}</p>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+
+        </div>
+    </div>
+    }
+    }

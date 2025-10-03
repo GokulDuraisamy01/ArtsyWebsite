@@ -1,0 +1,83 @@
+.similar-artists-heading {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.favorite-icon {
+    background-color: #014385;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    border-color: transparent;
+}
+
+.favorite-icon:hover {
+    background-color: #014385;
+}
+
+.fa-regular {
+    color: white;
+}
+
+.fa-solid {
+    color: gold;
+}
+
+.similar-artist-card.active .card-body {
+    background-color: #014385;
+}
+
+.similar-artist-card:hover .card-body {
+    background-color: #014385;
+}
+
+.similar-artist-card {
+    height: 250px;
+    overflow: hidden;   
+    cursor: pointer;
+}
+
+.similar-artist-card .card-img-top {
+    height: 80%;
+    width: 100%;
+    object-fit: cover;  
+}
+
+.card-body {
+    background-color: #112432;
+    color: white;
+}
+
+@media (max-width: 768px) { 
+    .similar-artist-container {
+        width: 100%;
+        overflow-x: auto;
+        padding: 0 15px;
+    }
+
+    .heading-container {
+        width: 100%;
+        padding: 0 15px;
+    }
+
+    .row.g-1 {
+        flex-wrap: nowrap;
+    }
+
+    .col.px-1 {
+        flex: 0 0 auto;
+        width: auto;
+    }
+  }
+  
+  @media (min-width: 768px) { 
+    .similar-artist-container {
+        width: 75%;
+    }
+
+    .heading-container {
+        width: 75%;
+    }
+}

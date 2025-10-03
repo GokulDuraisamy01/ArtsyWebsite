@@ -1,0 +1,35 @@
+@if (isAuthenticated()) {
+@if (favoriteArtists().length > 0) {
+<div class="d-flex justify-content-center">
+    <div class="container mt-4">
+        <div class="row g-3">
+            @for (artist of favoriteArtists(); track artist.id) {
+            <div class="col-md-4">
+                <div class="artist-card" (click)="onArtistClick(artist.id)" (keydown.enter)="onArtistClick(artist.id)" tabindex="1" >
+                    <div class="artist-bg" [ngStyle]="{'background-image': 'url(' + artist.img_src + ')'}"></div>
+                    <div class="artist-content d-flex flex-column justify-content-between">
+                        <div class="top-content">
+                            <h5 class="artist-name">{{artist.name}}</h5>
+                            <p class="artist-dates">{{artist.birthday}} - {{artist.deathday}}</p>
+                            <p class="artist-nationality">{{artist.nationality}}</p>
+                        </div>
+                        <div class="bottom-content d-flex align-items-end justify-content-between">
+                            <p class="artist-added-time">{{artist.addedAt | interactiveTimer}}</p>
+                            <a class="remove-btn" (click)="removeFav($event, artist.id)" (keydown.enter)="removeFav($event, artist.id)" tabindex="1">Remove</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
+}
+@else {
+<div class="alert-container d-flex justify-content-center mt-4">
+    <div class="alert alert-danger" role="alert">
+        No favorite artists.
+    </div>
+</div>
+}
+}

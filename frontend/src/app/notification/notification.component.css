@@ -1,0 +1,20 @@
+.notif-container {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    z-index: 4;
+}
+
+.alert {
+    display: flex;
+    justify-content: space-between;
+    border-radius: 4px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: black;
+    margin-left: 6px;
+}
